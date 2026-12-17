@@ -131,6 +131,12 @@ motto: "Stay curious, build relentlessly, and future-proof your craft."
     <img src="https://github-readme-streak-stats.herokuapp.com/?user=raunakxshrivastva&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
   </a>
 
+  <br/><br/>
+
+  <a href="https://github.com/raunakxshrivastva">
+    <img src="./assets/activity-graph.svg" alt="Vibrant Orange Animated Contribution Activity Graph" />
+  </a>
+
 </div>
 
 <br/>
