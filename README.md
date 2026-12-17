@@ -1,44 +1,57 @@
-<div align="center">
-
-  <!-- Animated Vibrant Orange Hero Banner -->
-  <a href="https://github.com/raunakxshrivastva">
-    <img src="./assets/hero-banner.svg" alt="Raunak Shrivastva — AI & Systems Developer" />
+<div align="center">  
+  <!-- Typing SVG Header -->
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&duration=3500&pause=1000&color=9D7CD8&center=true&vCenter=true&width=1000&height=140&lines=Hi+%F0%9F%90%A7%2C+I'm+Raunak+Shrivastva!;Studying+Artificial+Intelligence...;+Engineering+future-proof+software+one+commit+at+a+time.;Developer+%26+Founder." alt="Typing SVG" />
   </a>
+  ...
+</div>
 
-  <br/><br/>
+  <p align="center">
+    <b>Exploring AI to build a future where technology empowers humans • Continuous Learner • Developer & Founder</b>
+  </p>
 
   <!-- Badges Row -->
   <p align="center">
     <a href="https://github.com/raunakxshrivastva">
-      <img src="https://img.shields.io/github/followers/raunakxshrivastva?logo=github&style=for-the-badge&color=ff6b00&labelColor=141520" alt="GitHub Followers" />
+      <img src="https://img.shields.io/github/followers/raunakxshrivastva?logo=github&style=for-the-badge&color=89b4fa&labelColor=1e1e2e" alt="GitHub Followers" />
     </a>
     <a href="https://github.com/raunakxshrivastva?tab=repositories">
-      <img src="https://img.shields.io/github/stars/raunakxshrivastva?logo=github&style=for-the-badge&color=ff9500&labelColor=141520" alt="GitHub Stars" />
+      <img src="https://img.shields.io/github/stars/raunakxshrivastva?logo=github&style=for-the-badge&color=f9e2af&labelColor=1e1e2e" alt="GitHub Stars" />
     </a>
-    <img src="https://komarev.com/ghpvc/?username=raunakxshrivastva&style=for-the-badge&color=ffd166&labelColor=141520" alt="Profile Views" />
+    <img src="https://komarev.com/ghpvc/?username=raunakxshrivastva&style=for-the-badge&color=a6e3a1&labelColor=1e1e2e" alt="Profile Views" />
   </p>
 
-  <!-- Connect Row -->
-  <p align="center">
-    <a href="https://linkedin.com/in/raunakshrivastva" target="_blank">
-      <img src="https://img.shields.io/badge/LinkedIn-141520?style=for-the-badge&logo=linkedin&logoColor=ff9500" alt="LinkedIn" />
-    </a>
-    <a href="https://x.com/" target="_blank">
-      <img src="https://img.shields.io/badge/X%20%2F%20Twitter-141520?style=for-the-badge&logo=x&logoColor=ff9500" alt="X / Twitter" />
-    </a>
-    <a href="https://leetcode.com/" target="_blank">
-      <img src="https://img.shields.io/badge/LeetCode-141520?style=for-the-badge&logo=leetcode&logoColor=ffd166" alt="LeetCode" />
-    </a>
-    <a href="https://youtube.com/" target="_blank">
-      <img src="https://img.shields.io/badge/YouTube-141520?style=for-the-badge&logo=youtube&logoColor=ff6b00" alt="YouTube" />
-    </a>
-    <a href="https://discord.com/" target="_blank">
-      <img src="https://img.shields.io/badge/Discord-141520?style=for-the-badge&logo=discord&logoColor=ff9500" alt="Discord" />
-    </a>
-    <a href="https://instagram.com/" target="_blank">
-      <img src="https://img.shields.io/badge/Instagram-141520?style=for-the-badge&logo=instagram&logoColor=ffd166" alt="Instagram" />
-    </a>
-  </p>
+</div>
+
+---
+
+### 🌐 Connect With Me
+
+<div align="center">
+
+  <a href="https://linkedin.com/in/raunakshrivastva" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  &nbsp;
+  <a href="https://x.com/" target="_blank">
+    <img src="https://img.shields.io/badge/X%20%2F%20Twitter-000000?style=for-the-badge&logo=x&logoColor=white" alt="X / Twitter" />
+  </a>
+  &nbsp;
+  <a href="https://leetcode.com/" target="_blank">
+    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" />
+  </a>
+  &nbsp;
+  <a href="https://instagram.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
+  </a>
+  &nbsp;
+  <a href="https://youtube.com/" target="_blank">
+    <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" />
+  </a>
+  &nbsp;
+  <a href="https://discord.com/" target="_blank">
+    <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
+  </a>
 
 </div>
 
@@ -48,7 +61,7 @@
 
 ```yaml
 user: raunak_shrivastva
-focus: Artificial Intelligence & Linux System Architecture
+focus: Artificial Intelligence & Software Engineering
 mission: Studying AI today to engineer the intelligent software of tomorrow
 role: Developer & Founder
 motto: "Stay curious, build relentlessly, and future-proof your craft."
@@ -57,37 +70,65 @@ motto: "Stay curious, build relentlessly, and future-proof your craft."
 - 🎓 **Focus**: Studying Artificial Intelligence & Modern System Architecture
 - 🚀 **Mission**: Building, learning, and future-proofing myself in an AI-first world
 - 💡 **Role**: Developer & Founder
-- 💬 **Ask Me About**: AI Engineering, Linux Desktops (Wayland / Qt / QML), & Web Technologies
+- 💬 **Ask Me About**: Software Development, Product Architecture, & Web Technologies
 
 ---
 
-### 🛠️ Tech Stack
+### 🛠️ Languages and Tools
 
+#### 🐍 Python & Data Science
 <div align="center">
+  <a href="https://skillicons.dev">
+    <img align="center" src="https://skillicons.dev/icons?i=py" alt="Python" />
+  </a>
+  &nbsp;
+  <img align="center" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  &nbsp;
+  <img align="center" src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+  &nbsp;
+  <img align="center" src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white" alt="Matplotlib" />
+</div>
 
-| **AI & Data** | **Core & Web** | **Environment & Tools** |
-| :---: | :---: | :---: |
-| <img src="https://skillicons.dev/icons?i=py&theme=dark" alt="Python" /><br/><img src="https://img.shields.io/badge/NumPy-141520?style=flat-square&logo=numpy&logoColor=ff9500" /> <img src="https://img.shields.io/badge/Pandas-141520?style=flat-square&logo=pandas&logoColor=ff9500" /> <img src="https://img.shields.io/badge/Matplotlib-141520?style=flat-square&logo=plotly&logoColor=ffd166" /> | <img src="https://skillicons.dev/icons?i=c,java,rust,html,css,js,django&theme=dark" alt="Core & Web" /> | <img src="https://skillicons.dev/icons?i=linux,bash,git,github,vscode&theme=dark" alt="Tools" /><br/><img src="https://img.shields.io/badge/PowerShell-141520?style=flat-square&logo=powershell&logoColor=ff9500" /> <img src="https://img.shields.io/badge/Slint-141520?style=flat-square&logo=slint&logoColor=ffd166" /> |
+#### 🌐 Web & Frameworks
+<div align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=html,css,js,django" alt="Web Dev" />
+  </a>
+</div>
 
+#### ⚙️ Core Languages
+<div align="center">
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=c,java,rust" alt="Languages" />
+  </a>
+</div>
+
+#### 🛠️ Environment & Tools
+<div align="center">
+  <a href="https://skillicons.dev">
+    <img align="center" src="https://skillicons.dev/icons?i=linux,powershell,bash,git,github,vscode" alt="Tools" />
+  </a>
+  &nbsp;&nbsp;
+  <img align="center" src="https://img.shields.io/badge/Slint-2383E2?style=for-the-badge&logo=slint&logoColor=white" alt="Slint" />
 </div>
 
 ---
 
-### 🔥 GitHub Analytics
+### 📈 GitHub Stats Showcase
 
 <div align="center">
 
   <a href="https://github.com/raunakxshrivastva">
-    <img height="180em" src="https://github-readme-stats.vercel.app/api?username=raunakxshrivastva&show_icons=true&include_all_commits=true&count_private=true&bg_color=141520&title_color=ff9500&icon_color=ff6b00&text_color=c9d1d9&border_color=ff7b0047" alt="Raunak's GitHub Stats" />
+    <img height="180em" src="https://github-readme-stats.vercel.app/api?username=raunakxshrivastva&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true" alt="Raunak's GitHub Stats" />
   </a>
   <a href="https://github.com/raunakxshrivastva">
-    <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=raunakxshrivastva&layout=compact&langs_count=8&bg_color=141520&title_color=ff9500&text_color=c9d1d9&border_color=ff7b0047" alt="Top Languages" />
+    <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=raunakxshrivastva&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top Languages" />
   </a>
 
   <br/><br/>
 
   <a href="https://github.com/raunakxshrivastva">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=raunakxshrivastva&background=141520&border=ff7b0047&stroke=ff7b0033&ring=ff6b00&fire=ffd166&currStreakNum=ffffff&sideNums=ffffff&currStreakLabel=ff9500&sideLabels=ff9500&dates=9aa5b1" alt="GitHub Streak" />
+    <img src="https://github-readme-streak-stats.herokuapp.com/?user=raunakxshrivastva&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
   </a>
 
   <br/><br/>
@@ -101,5 +142,5 @@ motto: "Stay curious, build relentlessly, and future-proof your craft."
 <br/>
 
 <div align="center">
-  <sub>Designed with 🧡 by <b>Raunak Shrivastva</b></sub>
+  <sub>Designed with ❤️ by <b>Raunak Shrivastva</b></sub>
 </div>
