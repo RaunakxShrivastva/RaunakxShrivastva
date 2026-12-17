@@ -204,8 +204,8 @@ def build_stats_overview_svg(stars: int, total_commits: int, repo_count: int, la
       <stop offset="100%" stop-color="#10131b"/>
     </linearGradient>
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff5500"/>
-      <stop offset="100%" stop-color="#ffd166"/>
+      <stop offset="0%" stop-color="#006d32"/>
+      <stop offset="100%" stop-color="#39d353"/>
     </linearGradient>
     <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/></clipPath>
   </defs>
@@ -218,16 +218,16 @@ def build_stats_overview_svg(stars: int, total_commits: int, repo_count: int, la
     <text x="26" y="72" fill="#9aa5b1">⭐  Total Stars Earned:</text><text x="248" y="72" fill="#ffffff" font-weight="700">{stars}</text>
     <text x="26" y="100" fill="#9aa5b1">🔥  Total Contributions (1y):</text><text x="248" y="100" fill="#ffffff" font-weight="700">{total_commits}</text>
     <text x="26" y="128" fill="#9aa5b1">📦  Public Repositories:</text><text x="248" y="128" fill="#ffffff" font-weight="700">{repo_count}</text>
-    <text x="26" y="156" fill="#9aa5b1">⚡  Status:</text><text x="248" y="156" fill="#ffb703" font-weight="700">Active Builder</text>
+    <text x="26" y="156" fill="#9aa5b1">⚡  Status:</text><text x="248" y="156" fill="#39d353" font-weight="700">Active Builder</text>
   </g>
 
   <!-- Animated Grade Ring -->
-  <circle cx="370" cy="116" r="36" fill="none" stroke="#ff7b00" stroke-opacity="0.18" stroke-width="7"/>
+  <circle cx="370" cy="116" r="36" fill="none" stroke="#26a641" stroke-opacity="0.22" stroke-width="7"/>
   <circle cx="370" cy="116" r="36" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
           stroke-dasharray="190 230" transform="rotate(-90 370 116)">
     <animateTransform attributeName="transform" type="rotate" from="-90 370 116" to="270 370 116" dur="8s" repeatCount="indefinite"/>
   </circle>
-  <text x="370" y="124" text-anchor="middle" fill="#ffd166" font-size="22" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{grade}</text>
+  <text x="370" y="124" text-anchor="middle" fill="#7ee787" font-size="22" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{grade}</text>
 
   <!-- Right Card: Languages -->
   <rect x="457" y="1" width="442" height="202" rx="14" fill="url(#panelBg)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2"/>
@@ -246,10 +246,10 @@ def build_streak_svg(total_contribs: int, first_date: str, curr_len: int, curr_s
     <linearGradient id="streakBg" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#141822"/>
       <stop offset="50%" stop-color="#1a1824"/>
-      <stop offset="100%" stop-color="#1f1614"/>
+      <stop offset="100%" stop-color="#0f2018"/>
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="898" height="116" rx="14" fill="url(#streakBg)" stroke="#ff7b00" stroke-opacity="0.28" stroke-width="1.2"/>
+  <rect x="1" y="1" width="898" height="116" rx="14" fill="url(#streakBg)" stroke="#26a641" stroke-opacity="0.35" stroke-width="1.2"/>
   <text x="24" y="28" fill="#f0f6fc" font-size="14" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Contribution Streak</text>
 
   <line x1="300" y1="42" x2="300" y2="98" stroke="#ffffff" stroke-opacity="0.1"/>
@@ -261,12 +261,12 @@ def build_streak_svg(total_contribs: int, first_date: str, curr_len: int, curr_s
     <text x="72" y="99" fill="#8b949e" font-size="10.5">{fmt(first_date)} – Present</text>
     <text x="34" y="78" font-size="24">📈</text>
 
-    <text x="374" y="64" fill="#ffd166" font-size="20" font-weight="800">{curr_len} Days</text>
+    <text x="374" y="64" fill="#39d353" font-size="20" font-weight="800">{curr_len} Days</text>
     <text x="374" y="83" fill="#c9d1d9" font-size="11.5">Current Streak</text>
     <text x="374" y="99" fill="#8b949e" font-size="10.5">{fmt(curr_start)} – {fmt(curr_end)}</text>
     <text x="336" y="78" font-size="24">🔥</text>
 
-    <text x="674" y="64" fill="#ff9500" font-size="20" font-weight="800">{best_len} Days</text>
+    <text x="674" y="64" fill="#7ee787" font-size="20" font-weight="800">{best_len} Days</text>
     <text x="674" y="83" fill="#c9d1d9" font-size="11.5">Longest Streak</text>
     <text x="674" y="99" fill="#8b949e" font-size="10.5">{fmt(best_start)} – {fmt(best_end)}</text>
     <text x="636" y="78" font-size="24">🏆</text>
@@ -303,7 +303,7 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
         gval = round(frac * max_val)
         grid_lines.append(
             f'<line x1="{pad_l}" y1="{gy:.1f}" x2="{W - pad_r}" y2="{gy:.1f}" '
-            f'stroke="#ff7b00" stroke-opacity="0.12" stroke-dasharray="4 6"/>'
+            f'stroke="#26a641" stroke-opacity="0.14" stroke-dasharray="4 6"/>'
             f'<text x="{pad_l - 10}" y="{gy + 4:.1f}" text-anchor="end" '
             f'fill="#8b949e" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{gval}</text>'
         )
@@ -322,7 +322,7 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
     for idx, (date_str, val) in enumerate(recent):
         px, py = pts[idx]
         if val == 0:
-            nodes.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="#ff7b00" opacity="0.35"/>')
+            nodes.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="#006d32" opacity="0.45"/>')
             continue
         is_special = (idx == len(recent) - 1) or (val == peak_val)
         r_base = 4.5 if is_special else 3.2
@@ -330,13 +330,13 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
         delay = f"{(idx * 0.08):.2f}s"
         if is_special:
             nodes.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="#ff6b00" opacity="0.28">'
+                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="9" fill="#26a641" opacity="0.32">'
                 f'<animate attributeName="r" values="6;14;6" dur="2.2s" begin="{delay}" repeatCount="indefinite"/>'
                 f'<animate attributeName="opacity" values="0.45;0.05;0.45" dur="2.2s" begin="{delay}" repeatCount="indefinite"/>'
                 f'</circle>'
             )
         nodes.append(
-            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r_base}" fill="#ffd166" stroke="#ff5500" stroke-width="2">'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r_base}" fill="#7ee787" stroke="#26a641" stroke-width="2">'
             f'<title>{date_str}: {val} contributions</title>'
             f'<animate attributeName="r" values="{r_base};{r_hi};{r_base}" dur="2.6s" begin="{delay}" repeatCount="indefinite"/>'
             f'</circle>'
@@ -350,7 +350,7 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
         dur = f"{3.2 + (i % 4) * 0.7:.1f}s"
         beg = f"{(i * 0.45):.2f}s"
         embers.append(
-            f'<circle cx="{ex:.1f}" cy="{ey_start:.1f}" r="1.8" fill="#ffb703" opacity="0">'
+            f'<circle cx="{ex:.1f}" cy="{ey_start:.1f}" r="1.8" fill="#39d353" opacity="0">'
             f'<animate attributeName="cy" values="{ey_start:.1f};{ey_end:.1f}" dur="{dur}" begin="{beg}" repeatCount="indefinite"/>'
             f'<animate attributeName="opacity" values="0;0.85;0" dur="{dur}" begin="{beg}" repeatCount="indefinite"/>'
             f'</circle>'
@@ -364,28 +364,28 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#141520"/>
       <stop offset="55%" stop-color="#1a1b27"/>
-      <stop offset="100%" stop-color="#221712"/>
+      <stop offset="100%" stop-color="#0f2118"/>
     </linearGradient>
     <linearGradient id="strokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff4d00">
-        <animate attributeName="stop-color" values="#ff4d00;#ff9e00;#ff4d00" dur="4s" repeatCount="indefinite"/>
+      <stop offset="0%" stop-color="#006d32">
+        <animate attributeName="stop-color" values="#006d32;#26a641;#006d32" dur="4s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="50%" stop-color="#ff9500">
-        <animate attributeName="stop-color" values="#ff9500;#ffd166;#ff9500" dur="4s" repeatCount="indefinite"/>
+      <stop offset="50%" stop-color="#26a641">
+        <animate attributeName="stop-color" values="#26a641;#39d353;#26a641" dur="4s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="100%" stop-color="#ffd166">
-        <animate attributeName="stop-color" values="#ffd166;#ff5500;#ffd166" dur="4s" repeatCount="indefinite"/>
+      <stop offset="100%" stop-color="#7ee787">
+        <animate attributeName="stop-color" values="#7ee787;#26a641;#7ee787" dur="4s" repeatCount="indefinite"/>
       </stop>
     </linearGradient>
     <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ff6b00" stop-opacity="0.48"/>
-      <stop offset="65%" stop-color="#ff4500" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ff4500" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#26a641" stop-opacity="0.46"/>
+      <stop offset="65%" stop-color="#006d32" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0e4429" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff8800" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffb703" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#26a641" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#39d353" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#26a641" stop-opacity="0"/>
     </linearGradient>
     <filter id="neonGlow" x="-15%" y="-30%" width="130%" height="160%">
       <feGaussianBlur stdDeviation="4" result="blur"/>
@@ -399,9 +399,9 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
     </clipPath>
   </defs>
 
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="url(#bgGrad)" stroke="#ff7b00" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="url(#bgGrad)" stroke="#26a641" stroke-opacity="0.35" stroke-width="1.5"/>
 
-  <circle cx="34" cy="36" r="5" fill="#ff6b00">
+  <circle cx="34" cy="36" r="5" fill="#39d353">
     <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
   </circle>
   <text x="48" y="41" fill="#ffffff" font-size="16" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
@@ -412,21 +412,21 @@ def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
   </text>
 
   <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
-    <rect x="468" y="22" width="96" height="42" rx="9" fill="#ff6b00" fill-opacity="0.12" stroke="#ff7b00" stroke-opacity="0.3"/>
-    <text x="516" y="39" text-anchor="middle" fill="#ffb703" font-size="14" font-weight="700">{total_30d}</text>
+    <rect x="468" y="22" width="96" height="42" rx="9" fill="#26a641" fill-opacity="0.14" stroke="#26a641" stroke-opacity="0.35"/>
+    <text x="516" y="39" text-anchor="middle" fill="#39d353" font-size="14" font-weight="700">{total_30d}</text>
     <text x="516" y="55" text-anchor="middle" fill="#c9d1d9" font-size="9.5">30D COMMITS</text>
 
-    <rect x="574" y="22" width="102" height="42" rx="9" fill="#ff6b00" fill-opacity="0.12" stroke="#ff7b00" stroke-opacity="0.3"/>
-    <text x="625" y="39" text-anchor="middle" fill="#ffd166" font-size="14" font-weight="700">{peak_val} ({peak_label})</text>
+    <rect x="574" y="22" width="102" height="42" rx="9" fill="#26a641" fill-opacity="0.14" stroke="#26a641" stroke-opacity="0.35"/>
+    <text x="625" y="39" text-anchor="middle" fill="#7ee787" font-size="14" font-weight="700">{peak_val} ({peak_label})</text>
     <text x="625" y="55" text-anchor="middle" fill="#c9d1d9" font-size="9.5">PEAK DAY</text>
 
-    <rect x="686" y="22" width="88" height="42" rx="9" fill="#ff6b00" fill-opacity="0.12" stroke="#ff7b00" stroke-opacity="0.3"/>
-    <text x="730" y="39" text-anchor="middle" fill="#ff9500" font-size="14" font-weight="700">{streak}d</text>
+    <rect x="686" y="22" width="88" height="42" rx="9" fill="#26a641" fill-opacity="0.14" stroke="#26a641" stroke-opacity="0.35"/>
+    <text x="730" y="39" text-anchor="middle" fill="#39d353" font-size="14" font-weight="700">{streak}d</text>
     <text x="730" y="55" text-anchor="middle" fill="#c9d1d9" font-size="9.5">STREAK</text>
 
-    <rect x="784" y="22" width="84" height="42" rx="9" fill="#ff5500" fill-opacity="0.22" stroke="#ff9500" stroke-opacity="0.55"/>
+    <rect x="784" y="22" width="84" height="42" rx="9" fill="#26a641" fill-opacity="0.25" stroke="#39d353" stroke-opacity="0.6"/>
     <text x="826" y="39" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">{today_val}</text>
-    <text x="826" y="55" text-anchor="middle" fill="#ffd166" font-size="9.5">TODAY</text>
+    <text x="826" y="55" text-anchor="middle" fill="#7ee787" font-size="9.5">TODAY</text>
   </g>
 
   {"".join(grid_lines)}
