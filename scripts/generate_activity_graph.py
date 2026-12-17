@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate an animated, vibrant-orange GitHub contribution activity SVG."""
+"""Generate cohesive dark-glass & vibrant-orange SVG cards for RaunakxShrivastva's GitHub profile."""
 
+import json
 import math
 import os
 import re
@@ -9,7 +10,16 @@ from datetime import datetime, timezone
 
 USERNAME = os.environ.get("GITHUB_USER", "RaunakxShrivastva")
 DAYS_TO_SHOW = 30
-OUT_PATH = os.path.join(os.path.dirname(__file__), "..", "assets", "activity-graph.svg")
+ASSETS_DIR = os.path.join(os.path.dirname(__file__), "..", "assets")
+
+
+def gh_json(url: str):
+    headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    req = urllib.request.Request(url, headers=headers)
+    return json.loads(urllib.request.urlopen(req, timeout=15).read().decode("utf-8"))
 
 
 def fetch_contributions(username: str) -> list[tuple[str, int]]:
@@ -24,16 +34,55 @@ def fetch_contributions(username: str) -> list[tuple[str, int]]:
     return days
 
 
-def compute_streak(days: list[tuple[str, int]]) -> int:
-    streak = 0
-    for i, (_, count) in enumerate(reversed(days)):
-        if count > 0:
-            streak += 1
+def compute_streaks(days: list[tuple[str, int]]):
+    # Current streak
+    curr_len = 0
+    curr_end = None
+    curr_start = None
+    for i, (d, c) in enumerate(reversed(days)):
+        if c > 0:
+            if curr_end is None:
+                curr_end = d
+            curr_start = d
+            curr_len += 1
         elif i == 0:
             continue
         else:
             break
-    return streak
+
+    # Longest streak
+    best_len, best_start, best_end = 0, None, None
+    run_len, run_start = 0, None
+    for d, c in days:
+        if c > 0:
+            if run_len == 0:
+                run_start = d
+            run_len += 1
+            if run_len >= best_len:
+                best_len = run_len
+                best_start = run_start
+                best_end = d
+        else:
+            run_len = 0
+            run_start = None
+
+    return curr_len, curr_start, curr_end, best_len, best_start, best_end
+
+
+def fetch_repo_stats(username: str):
+    repos = gh_json(f"https://api.github.com/users/{username}/repos?per_page=100&type=owner")
+    stars = sum(r.get("stargazers_count", 0) for r in repos)
+    lang_totals: dict[str, int] = {}
+    for r in repos:
+        if r.get("fork"):
+            continue
+        try:
+            langs = gh_json(r["languages_url"])
+            for k, v in langs.items():
+                lang_totals[k] = lang_totals.get(k, 0) + v
+        except Exception:
+            pass
+    return stars, len(repos), lang_totals
 
 
 def catmull_rom_path(pts: list[tuple[float, float]]) -> str:
@@ -53,12 +102,184 @@ def catmull_rom_path(pts: list[tuple[float, float]]) -> str:
     return " ".join(d)
 
 
-def build_svg(all_days: list[tuple[str, int]]) -> str:
+def build_tech_stack_svg() -> str:
+    cards = [
+        (0, 0, "#7c6bff", "#1d1b38", "Python & Data Science", [
+            ("Python", "#3776ab"), ("NumPy", "#4dabcf"), ("Pandas", "#8b5cf6"), ("Matplotlib", "#e67e22")
+        ]),
+        (456, 0, "#ff8c00", "#291c12", "Web & Frameworks", [
+            ("HTML5", "#e34f26"), ("CSS3", "#264de4"), ("JavaScript", "#f7df1e"), ("Django", "#0c4b33")
+        ]),
+        (0, 118, "#e05260", "#29161b", "Core Languages", [
+            ("C Language", "#555555"), ("Java", "#ed8b00"), ("Rust", "#dea584")
+        ]),
+        (456, 118, "#38bdf8", "#122230", "Environment & Tools", [
+            ("Linux", "#fcc624"), ("PowerShell", "#5391fe"), ("Docker", "#2496ed"), ("Git", "#f05032"),
+            ("GitHub", "#c9d1d9"), ("VS Code", "#007acc"), ("Slint", "#2383e2")
+        ]),
+    ]
+
+    blocks = []
+    for idx, (cx, cy, accent, tint, title, pills) in enumerate(cards):
+        gid = f"cardGrad{idx}"
+        blocks.append(
+            f'<defs><linearGradient id="{gid}" x1="0%" y1="0%" x2="100%" y2="100%">'
+            f'<stop offset="0%" stop-color="{tint}"/>'
+            f'<stop offset="100%" stop-color="#13161f"/>'
+            f'</linearGradient></defs>'
+            f'<rect x="{cx + 1}" y="{cy + 1}" width="442" height="104" rx="14" fill="url(#{gid})" stroke="{accent}" stroke-opacity="0.38" stroke-width="1.3"/>'
+            f'<circle cx="{cx + 22}" cy="{cy + 26}" r="4.5" fill="{accent}"/>'
+            f'<text x="{cx + 35}" y="{cy + 31}" fill="#f0f6fc" font-size="14.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{title}</text>'
+        )
+        px, py = cx + 18, cy + 48
+        for name, dot_col in pills:
+            pw = max(62, len(name) * 7.6 + 28)
+            if px + pw > cx + 428:
+                px = cx + 18
+                py += 26
+            blocks.append(
+                f'<rect x="{px:.0f}" y="{py}" width="{pw:.0f}" height="22" rx="6" fill="#0d1117" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.1"/>'
+                f'<circle cx="{px + 12:.0f}" cy="{py + 11}" r="3.5" fill="{dot_col}"/>'
+                f'<text x="{px + 21:.0f}" y="{py + 15}" fill="#e6edf3" font-size="11.5" font-weight="500" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{name}</text>'
+            )
+            px += pw + 7
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="224" viewBox="0 0 900 224" role="img" aria-label="Languages and Tools">
+  {"".join(blocks)}
+</svg>
+'''
+
+
+def build_stats_overview_svg(stars: int, total_commits: int, repo_count: int, lang_totals: dict[str, int]) -> str:
+    # Left card: GitHub Stats, Right card: Most Used Languages
+    lang_colors = {
+        "QML": "#41cd52", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
+        "CSS": "#663399", "Rust": "#dea584", "Slint": "#2383e2",
+        "Python": "#3572a5", "HTML": "#e34c26", "Shell": "#89e051",
+        "C": "#555555", "C++": "#f34b7d", "Lua": "#000080",
+    }
+    top_langs = sorted(lang_totals.items(), key=lambda x: x[1], reverse=True)[:8]
+    total_bytes = sum(v for _, v in top_langs) or 1
+
+    # Segmented bar + legend + donut
+    bar_x, bar_y, bar_w = 480, 62, 396
+    cur_x = bar_x
+    bar_segs = []
+    donut_segs = []
+    donut_cx, donut_cy, donut_r = 824, 134, 34
+    circumference = 2 * math.pi * donut_r
+    acc_len = 0.0
+
+    legend_items = []
+    for i, (lang, b) in enumerate(top_langs):
+        pct = (b / total_bytes) * 100.0
+        col = lang_colors.get(lang, "#ff9500")
+        seg_w = max(2.0, (b / total_bytes) * bar_w)
+        bar_segs.append(f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="8" fill="{col}"/>')
+        cur_x += seg_w
+
+        dash = (b / total_bytes) * circumference
+        donut_segs.append(
+            f'<circle cx="{donut_cx}" cy="{donut_cy}" r="{donut_r}" fill="none" stroke="{col}" stroke-width="11" '
+            f'stroke-dasharray="{dash:.2f} {circumference:.2f}" stroke-dashoffset="{-acc_len:.2f}" '
+            f'transform="rotate(-90 {donut_cx} {donut_cy})"/>'
+        )
+        acc_len += dash
+
+        col_idx = 0 if i < 4 else 1
+        row_idx = i if i < 4 else i - 4
+        lx = 482 + col_idx * 150
+        ly = 98 + row_idx * 24
+        legend_items.append(
+            f'<circle cx="{lx}" cy="{ly - 4}" r="4.5" fill="{col}"/>'
+            f'<text x="{lx + 11}" y="{ly}" fill="#e6edf3" font-size="11.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{lang}: <tspan fill="#9aa5b1">{pct:.1f}%</tspan></text>'
+        )
+
+    grade = "A+" if total_commits >= 600 else ("A" if total_commits >= 300 else "B+")
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="204" viewBox="0 0 900 204" role="img" aria-label="GitHub Stats and Languages">
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141822"/>
+      <stop offset="100%" stop-color="#10131b"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff5500"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/></clipPath>
+  </defs>
+
+  <!-- Left Card: Stats -->
+  <rect x="1" y="1" width="442" height="202" rx="14" fill="url(#panelBg)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2"/>
+  <text x="24" y="34" fill="#f0f6fc" font-size="15" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Raunak Shrivastva's GitHub Stats</text>
+
+  <g font-size="12.5" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="26" y="72" fill="#9aa5b1">⭐  Total Stars Earned:</text><text x="248" y="72" fill="#ffffff" font-weight="700">{stars}</text>
+    <text x="26" y="100" fill="#9aa5b1">🔥  Total Contributions (1y):</text><text x="248" y="100" fill="#ffffff" font-weight="700">{total_commits}</text>
+    <text x="26" y="128" fill="#9aa5b1">📦  Public Repositories:</text><text x="248" y="128" fill="#ffffff" font-weight="700">{repo_count}</text>
+    <text x="26" y="156" fill="#9aa5b1">⚡  Status:</text><text x="248" y="156" fill="#ffb703" font-weight="700">Active Builder</text>
+  </g>
+
+  <!-- Animated Grade Ring -->
+  <circle cx="370" cy="116" r="36" fill="none" stroke="#ff7b00" stroke-opacity="0.18" stroke-width="7"/>
+  <circle cx="370" cy="116" r="36" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="190 230" transform="rotate(-90 370 116)">
+    <animateTransform attributeName="transform" type="rotate" from="-90 370 116" to="270 370 116" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <text x="370" y="124" text-anchor="middle" fill="#ffd166" font-size="22" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">{grade}</text>
+
+  <!-- Right Card: Languages -->
+  <rect x="457" y="1" width="442" height="202" rx="14" fill="url(#panelBg)" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2"/>
+  <text x="480" y="34" fill="#f0f6fc" font-size="15" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Most Used Languages</text>
+  <g clip-path="url(#barClip)">{"".join(bar_segs)}</g>
+  {"".join(legend_items)}
+  {"".join(donut_segs)}
+</svg>
+'''
+
+
+def build_streak_svg(total_contribs: int, first_date: str, curr_len: int, curr_start: str, curr_end: str, best_len: int, best_start: str, best_end: str) -> str:
+    fmt = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %d") if d else "-"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="118" viewBox="0 0 900 118" role="img" aria-label="Contribution Streak">
+  <defs>
+    <linearGradient id="streakBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141822"/>
+      <stop offset="50%" stop-color="#1a1824"/>
+      <stop offset="100%" stop-color="#1f1614"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="898" height="116" rx="14" fill="url(#streakBg)" stroke="#ff7b00" stroke-opacity="0.28" stroke-width="1.2"/>
+  <text x="24" y="28" fill="#f0f6fc" font-size="14" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Contribution Streak</text>
+
+  <line x1="300" y1="42" x2="300" y2="98" stroke="#ffffff" stroke-opacity="0.1"/>
+  <line x1="600" y1="42" x2="600" y2="98" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+    <text x="72" y="64" fill="#ffffff" font-size="20" font-weight="800">{total_contribs}</text>
+    <text x="72" y="83" fill="#c9d1d9" font-size="11.5">Total Contributions</text>
+    <text x="72" y="99" fill="#8b949e" font-size="10.5">{fmt(first_date)} – Present</text>
+    <text x="34" y="78" font-size="24">📈</text>
+
+    <text x="374" y="64" fill="#ffd166" font-size="20" font-weight="800">{curr_len} Days</text>
+    <text x="374" y="83" fill="#c9d1d9" font-size="11.5">Current Streak</text>
+    <text x="374" y="99" fill="#8b949e" font-size="10.5">{fmt(curr_start)} – {fmt(curr_end)}</text>
+    <text x="336" y="78" font-size="24">🔥</text>
+
+    <text x="674" y="64" fill="#ff9500" font-size="20" font-weight="800">{best_len} Days</text>
+    <text x="674" y="83" fill="#c9d1d9" font-size="11.5">Longest Streak</text>
+    <text x="674" y="99" fill="#8b949e" font-size="10.5">{fmt(best_start)} – {fmt(best_end)}</text>
+    <text x="636" y="78" font-size="24">🏆</text>
+  </g>
+</svg>
+'''
+
+
+def build_activity_svg(all_days: list[tuple[str, int]], streak: int) -> str:
     recent = all_days[-DAYS_TO_SHOW:]
     total_30d = sum(c for _, c in recent)
     peak_date, peak_val = max(recent, key=lambda x: x[1])
     today_val = recent[-1][1]
-    streak = compute_streak(all_days)
     max_val = max(peak_val, 4)
 
     W, H = 900, 300
@@ -75,7 +296,6 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
     line_d = catmull_rom_path(pts)
     area_d = f"{line_d} L {pts[-1][0]:.2f},{pad_t + plot_h:.2f} L {pts[0][0]:.2f},{pad_t + plot_h:.2f} Z"
 
-    # Horizontal gridlines + Y labels
     grid_lines = []
     for step in range(5):
         frac = step / 4.0
@@ -88,7 +308,6 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
             f'fill="#8b949e" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{gval}</text>'
         )
 
-    # X-axis date ticks (every 5 days + last)
     x_ticks = []
     for idx, (date_str, _) in enumerate(recent):
         if idx % 5 == 0 or idx == len(recent) - 1:
@@ -99,7 +318,6 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
                 f'fill="#8b949e" font-size="11" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">{label}</text>'
             )
 
-    # Glowing nodes (pulsing on active days, extra halo on peak & today)
     nodes = []
     for idx, (date_str, val) in enumerate(recent):
         px, py = pts[idx]
@@ -124,7 +342,6 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
             f'</circle>'
         )
 
-    # Floating ember particles along the bottom/area
     embers = []
     for i in range(10):
         ex = pad_l + (i + 0.5) * (plot_w / 10.0)
@@ -182,10 +399,8 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
     </clipPath>
   </defs>
 
-  <!-- Card Shell -->
   <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="url(#bgGrad)" stroke="#ff7b00" stroke-opacity="0.28" stroke-width="1.5"/>
 
-  <!-- Header -->
   <circle cx="34" cy="36" r="5" fill="#ff6b00">
     <animate attributeName="opacity" values="1;0.35;1" dur="1.6s" repeatCount="indefinite"/>
   </circle>
@@ -196,7 +411,6 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
     @{USERNAME} · updated {updated}
   </text>
 
-  <!-- Stat Pills -->
   <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
     <rect x="468" y="22" width="96" height="42" rx="9" fill="#ff6b00" fill-opacity="0.12" stroke="#ff7b00" stroke-opacity="0.3"/>
     <text x="516" y="39" text-anchor="middle" fill="#ffb703" font-size="14" font-weight="700">{total_30d}</text>
@@ -215,11 +429,9 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
     <text x="826" y="55" text-anchor="middle" fill="#ffd166" font-size="9.5">TODAY</text>
   </g>
 
-  <!-- Grid -->
   {"".join(grid_lines)}
   {"".join(x_ticks)}
 
-  <!-- Area & Embers -->
   <path d="{area_d}" fill="url(#areaGrad)"/>
   <g clip-path="url(#plotClip)">
     {"".join(embers)}
@@ -228,24 +440,33 @@ def build_svg(all_days: list[tuple[str, int]]) -> str:
     </rect>
   </g>
 
-  <!-- Glowing Animated Curve -->
   <path d="{line_d}" fill="none" stroke="url(#strokeGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#neonGlow)" stroke-dasharray="2200" stroke-dashoffset="2200">
     <animate attributeName="stroke-dashoffset" from="2200" to="0" dur="1.8s" fill="freeze"/>
   </path>
 
-  <!-- Nodes -->
   {"".join(nodes)}
 </svg>
 '''
 
 
 def main() -> None:
+    os.makedirs(ASSETS_DIR, exist_ok=True)
     days = fetch_contributions(USERNAME)
-    svg = build_svg(days)
-    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
-        f.write(svg)
-    print(f"Generated {OUT_PATH} ({len(svg)} bytes)")
+    total_contribs = sum(c for _, c in days)
+    curr_len, curr_start, curr_end, best_len, best_start, best_end = compute_streaks(days)
+    stars, repo_count, lang_totals = fetch_repo_stats(USERNAME)
+
+    files = {
+        "tech-stack.svg": build_tech_stack_svg(),
+        "stats-overview.svg": build_stats_overview_svg(stars, total_contribs, repo_count, lang_totals),
+        "streak-card.svg": build_streak_svg(total_contribs, days[0][0], curr_len, curr_start, curr_end, best_len, best_start, best_end),
+        "activity-graph.svg": build_activity_svg(days, curr_len),
+    }
+    for name, content in files.items():
+        p = os.path.join(ASSETS_DIR, name)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(content)
+        print(f"Generated {name} ({len(content)} bytes)")
 
 
 if __name__ == "__main__":

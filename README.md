@@ -1,10 +1,8 @@
-<div align="center">  
+<div align="center">
   <!-- Typing SVG Header -->
   <a href="https://git.io/typing-svg">
     <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=26&duration=3500&pause=1000&color=9D7CD8&center=true&vCenter=true&width=1000&height=140&lines=Hi+%F0%9F%90%A7%2C+I'm+Raunak+Shrivastva!;Studying+Artificial+Intelligence...;+Engineering+future-proof+software+one+commit+at+a+time.;Developer+%26+Founder." alt="Typing SVG" />
   </a>
-  ...
-</div>
 
   <p align="center">
     <b>Exploring AI to build a future where technology empowers humans • Continuous Learner • Developer & Founder</b>
@@ -20,7 +18,6 @@
     </a>
     <img src="https://komarev.com/ghpvc/?username=raunakxshrivastva&style=for-the-badge&color=a6e3a1&labelColor=1e1e2e" alt="Profile Views" />
   </p>
-
 </div>
 
 ---
@@ -76,65 +73,30 @@ motto: "Stay curious, build relentlessly, and future-proof your craft."
 
 ### 🛠️ Languages and Tools
 
-#### 🐍 Python & Data Science
 <div align="center">
-  <a href="https://skillicons.dev">
-    <img align="center" src="https://skillicons.dev/icons?i=py" alt="Python" />
-  </a>
-  &nbsp;
-  <img align="center" src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
-  &nbsp;
-  <img align="center" src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
-  &nbsp;
-  <img align="center" src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white" alt="Matplotlib" />
-</div>
-
-#### 🌐 Web & Frameworks
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=html,css,js,django" alt="Web Dev" />
-  </a>
-</div>
-
-#### ⚙️ Core Languages
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=c,java,rust" alt="Languages" />
-  </a>
-</div>
-
-#### 🛠️ Environment & Tools
-<div align="center">
-  <a href="https://skillicons.dev">
-    <img align="center" src="https://skillicons.dev/icons?i=linux,powershell,bash,git,github,vscode" alt="Tools" />
-  </a>
-  &nbsp;&nbsp;
-  <img align="center" src="https://img.shields.io/badge/Slint-2383E2?style=for-the-badge&logo=slint&logoColor=white" alt="Slint" />
+  <img src="./assets/tech-stack.svg" alt="Languages and Tools — Tech Stack Grid" />
 </div>
 
 ---
 
-### 📈 GitHub Stats Showcase
+### 📊 GitHub Stats Showcase
 
 <div align="center">
 
   <a href="https://github.com/raunakxshrivastva">
-    <img height="180em" src="https://github-readme-stats.vercel.app/api?username=raunakxshrivastva&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true" alt="Raunak's GitHub Stats" />
-  </a>
-  <a href="https://github.com/raunakxshrivastva">
-    <img height="180em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=raunakxshrivastva&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Top Languages" />
+    <img src="./assets/stats-overview.svg" alt="Raunak's GitHub Stats & Most Used Languages" />
   </a>
 
   <br/><br/>
 
   <a href="https://github.com/raunakxshrivastva">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=raunakxshrivastva&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
+    <img src="./assets/streak-card.svg" alt="Contribution Streak" />
   </a>
 
   <br/><br/>
 
   <a href="https://github.com/raunakxshrivastva">
-    <img src="./assets/activity-graph.svg" alt="Vibrant Orange Animated Contribution Activity Graph" />
+    <img src="./assets/activity-graph.svg" alt="Contribution Pulse · Last 30 Days" />
   </a>
 
 </div>
